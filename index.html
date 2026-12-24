@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DVA Holistic Wellness Center — 2027 Balance &amp; Drift Recovery</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-soft: #eef2ee;
+      --ink: #1f2924;
+      --muted: #5c6b63;
+      --accent: #3d6b59;
+      --accent-ink: #ffffff;
+      --accent-soft: #dce8e2;
+      --warn: #b57c3a;
+      --warn-soft: #fbf1e3;
+      --border: #dfe5df;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      line-height: 1.25;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .tab {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .card h2, .card h3 {
+      margin: 0 0 10px;
+      font-size: 17px;
+    }
+
+    .stat-num {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .banner {
+      background: var(--accent-soft);
+      border: 1px solid #c3d7cd;
+      color: var(--ink);
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      font-size: 14px;
+    }
+
+    .banner.drift {
+      background: var(--warn-soft);
+      border-color: #e6cca6;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin: 10px 0 4px;
+    }
+
+    input[type="date"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--ink);
+      font-size: 15px;
+      font-family: inherit;
+    }
+
+    textarea { min-height: 76px; resize: vertical; }
+
+    .row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    button.btn {
+      border: none;
+      border-radius: 10px;
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    button.btn.secondary {
+      background: var(--surface-soft);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    button.btn.danger {
+      background: #fceaea;
+      color: #8f2d2d;
+      border: 1px solid #e6b8b8;
+    }
+
+    .timer-display {
+      font-size: 44px;
+      font-weight: 700;
+      text-align: center;
+      margin: 12px 0;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+    }
+
+    .entries {
+      display: grid;
+      gap: 10px;
+    }
+
+    .entry {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .entry-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-right: 6px;
+      margin-top: 4px;
+    }
+
+    .muted { color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="eyebrow">DVA Holistic Wellness Center</div>
+      <h1>2027 Balance &amp; Drift Recovery</h1>
+      <p class="subtitle">A compassionate, non-judgmental space to notice drift early, honor your bare minimum, and reset without guilt.</p>
+    </header>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="dashboard">Balance Dashboard</button>
+      <button class="tab" data-tab="checkin">Daily Check-In</button>
+      <button class="tab" data-tab="recovery">Reset &amp; Recovery</button>
+      <button class="tab" data-tab="data">Backup &amp; Export</button>
+    </div>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="panel active">
+      <div id="driftBanner" class="banner"></div>
+
+      <div class="grid">
+        <div class="card">
+          <div class="stat-label">Logged Days</div>
+          <div id="statCount" class="stat-num">0</div>
+        </div>
+        <div class="card">
+          <div class="stat-label">Average Energy (1–5)</div>
+          <div id="statEnergy" class="stat-num">0.0</div>
+        </div>
+        <div class="card">
+          <div class="stat-label">Average Sleep (hrs)</div>
+          <div id="statSleep" class="stat-num">0.0</div>
+        </div>
+        <div class="card">
+          <div class="stat-label">Bare Minimum Kept</div>
+          <div id="statBareMin" class="stat-num">0%</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Recent Check-Ins</h2>
+        <div id="entriesList" class="entries"></div>
+      </div>
+    </section>
+
+    <!-- CHECK-IN -->
+    <section id="checkin" class="panel">
+      <div class="card">
+        <h2>Log a Check-In</h2>
+        <p class="muted">No streaks to break. Rough days are data, not failure.</p>
+        <form id="checkinForm">
+          <label for="dateInput">Date</label>
+          <input id="dateInput" type="date" required />
+
+          <div class="grid">
+            <div>
+              <label for="energyInput">Energy (1 = depleted, 5 = steady)</label>
+              <input id="energyInput" type="number" min="1" max="5" step="1" value="3" required />
+            </div>
+            <div>
+              <label for="sleepInput">Sleep (hours)</label>
+              <input id="sleepInput" type="number" min="0" max="16" step="0.5" value="7" required />
+            </div>
+          </div>
+
+          <div class="grid">
+            <div>
+              <label for="bareMinInput">Bare Minimum Met?</label>
+              <select id="bareMinInput">
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+              </select>
+            </div>
+            <div>
+              <label for="screenInput">Screen Boundary Held?</label>
+              <select id="screenInput">
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+              </select>
+            </div>
+            <div>
+              <label for="moneyInput">Money Pause Used?</label>
+              <select id="moneyInput">
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+              </select>
+            </div>
+          </div>
+
+          <label for="noteInput">Gentle Note</label>
+          <textarea id="noteInput" placeholder="What felt supportive today, or where did bandwidth slip?"></textarea>
+
+          <div class="row">
+            <button class="btn" type="submit">Save Check-In</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- RECOVERY -->
+    <section id="recovery" class="panel">
+      <div class="card">
+        <h2>Reset &amp; Recovery Timer</h2>
+        <p class="muted">Pick a short grounding window and optionally play a soft 432 Hz tone.</p>
+        <div class="row">
+          <button class="btn secondary" data-mins="2">2-Min Breath</button>
+          <button class="btn secondary" data-mins="5">5-Min Unclench</button>
+          <button class="btn secondary" data-mins="10">10-Min Walk Reset</button>
+        </div>
+        <div id="timerDisplay" class="timer-display">05:00</div>
+        <div class="row" style="justify-content:center;">
+          <button id="startTimerBtn" class="btn">Start Timer</button>
+          <button id="stopTimerBtn" class="btn secondary">Pause</button>
+          <button id="toneBtn" class="btn secondary">Toggle Soft 432 Hz Tone</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Permission Slips for Drift Days</h3>
+        <ul>
+          <li><strong>Minimum Viable Day:</strong> Hydrate, eat something real, and close one open loop.</li>
+          <li><strong>24-Hour Cart Pause:</strong> Screenshot it, step away, and revisit tomorrow with fresh eyes.</li>
+          <li><strong>Boundary Reset:</strong> Lowering the bar is maintenance, not quitting.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- DATA -->
+    <section id="data" class="panel">
+      <div class="card">
+        <h2>Backup &amp; Export</h2>
+        <p class="muted">Your entries save automatically in this browser. Export a copy anytime to share feedback or keep an archive.</p>
+        <div class="row">
+          <button id="exportJsonBtn" class="btn">Download JSON Backup</button>
+          <button id="exportCsvBtn" class="btn secondary">Download CSV</button>
+          <button id="resetSampleBtn" class="btn secondary">Restore Sample 2027 Entries</button>
+          <button id="clearAllBtn" class="btn danger">Clear Local Data</button>
+        </div>
+        <label for="jsonBox">Current JSON Snapshot</label>
+        <textarea id="jsonBox" readonly style="min-height:220px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;"></textarea>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "dva_wellness_2027_v1";
+
+    const SAMPLE_DATA = {
+      brand: "DVA Holistic Wellness Center",
+      year: 2027,
+      exportedAt: "2026-12-24T02:05:09.028Z",
+      entries: [
+        { date: "2027-01-01", energy: 4, sleep: 7.5, bareMinimum: "Yes", screenBoundary: "Yes", moneyPause: "Yes", note: "Slow New Year morning, tea on the porch." },
+        { date: "2027-01-02", energy: 3, sleep: 6.5, bareMinimum: "Yes", screenBoundary: "No", moneyPause: "Yes", note: "Scrolled too late comparing 2027 goals." },
+        { date: "2027-01-03", energy: 2, sleep: 5.5, bareMinimum: "Yes", screenBoundary: "No", moneyPause: "No", note: "Rainy errands + impulse pantry order." },
+        { date: "2027-01-04", energy: 3, sleep: 7, bareMinimum: "Yes", screenBoundary: "Yes", moneyPause: "Yes", note: "Reset with a 10-minute walk after lunch." },
+        { date: "2027-01-05", energy: 4, sleep: 8, bareMinimum: "Yes", screenBoundary: "Yes", moneyPause: "Yes", note: "Clearer focus; closed inbox at 6 PM." },
+        { date: "2027-01-06", energy: 2, sleep: 5, bareMinimum: "No", screenBoundary: "No", moneyPause: "Yes", note: "Caregiver stress drained bandwidth early." },
+        { date: "2027-01-07", energy: 3, sleep: 6.5, bareMinimum: "Yes", screenBoundary: "Yes", moneyPause: "Yes", note: "Kept it simple; paused a cart for 24h." },
+        { date: "2027-01-08", energy: 4, sleep: 7.5, bareMinimum: "Yes", screenBoundary: "Yes", moneyPause: "Yes", note: "Good rhythm; stretched before bed." },
+        { date: "2027-01-09", energy: 5, sleep: 8, bareMinimum: "Yes", screenBoundary: "Yes", moneyPause: "Yes", note: "Energized day; helped a friend move books." },
+        { date: "2027-01-10", energy: 2, sleep: 5.8, bareMinimum: "No", screenBoundary: "No", moneyPause: "No", note: "Decision fatigue from too many open tabs." },
+        { date: "2027-01-11", energy: 3, sleep: 7, bareMinimum: "Yes", screenBoundary: "Yes", moneyPause: "Yes", note: "Used the Minimum Viable Day permission slip." },
+        { date: "2027-01-12", energy: 3, sleep: 6, bareMinimum: "No", screenBoundary: "Yes", moneyPause: "Yes", note: "Quiet evening; skipped extras without guilt." },
+        { date: "2027-01-13", energy: 4, sleep: 7.5, bareMinimum: "Yes", screenBoundary: "No", moneyPause: "Yes", note: "Steady progress on life admin." },
+        { date: "2027-01-14", energy: 3, sleep: 7, bareMinimum: "Yes", screenBoundary: "Yes", moneyPause: "Yes", note: "Balanced Friday; ready for a gentle weekend." }
+      ]
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(SAMPLE_DATA);
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed.entries)) return structuredClone(SAMPLE_DATA);
+        return parsed;
+      } catch {
+        return structuredClone(SAMPLE_DATA);
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      state.exportedAt = new Date().toISOString();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      render();
+    }
+
+    // Tabs
+    document.querySelectorAll(".tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach((t) => t.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // Form
+    const dateInput = document.getElementById("dateInput");
+    dateInput.value = new Date().toISOString().slice(0, 10);
+
+    document.getElementById("checkinForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const entry = {
+        date: dateInput.value,
+        energy: Number(document.getElementById("energyInput").value),
+        sleep: Number(document.getElementById("sleepInput").value),
+        bareMinimum: document.getElementById("bareMinInput").value,
+        screenBoundary: document.getElementById("screenInput").value,
+        moneyPause: document.getElementById("moneyInput").value,
+        note: document.getElementById("noteInput").value.trim()
+      };
+      const idx = state.entries.findIndex((x) => x.date === entry.date);
+      if (idx >= 0) state.entries[idx] = entry;
+      else state.entries.push(entry);
+      state.entries.sort((a, b) => b.date.localeCompare(a.date));
+      document.getElementById("noteInput").value = "";
+      saveState();
+      document.querySelector('.tab[data-tab="dashboard"]').click();
+    });
+
+    // Timer & Soft Tone
+    let remainingSec = 300;
+    let timerId = null;
+    let audioCtx = null;
+    let osc = null;
+
+    function updateTimerDisplay() {
+      const m = String(Math.floor(remainingSec / 60)).padStart(2, "0");
+      const s = String(remainingSec % 60).padStart(2, "0");
+      document.getElementById("timerDisplay").textContent = `${m}:${s}`;
+    }
+
+    document.querySelectorAll("[data-mins]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        clearInterval(timerId);
+        timerId = null;
+        remainingSec = Number(btn.dataset.mins) * 60;
+        updateTimerDisplay();
+      });
+    });
+
+    document.getElementById("startTimerBtn").addEventListener("click", () => {
+      if (timerId) return;
+      timerId = setInterval(() => {
+        if (remainingSec > 0) {
+          remainingSec -= 1;
+          updateTimerDisplay();
+        } else {
+          clearInterval(timerId);
+          timerId = null;
+        }
+      }, 1000);
+    });
+
+    document.getElementById("stopTimerBtn").addEventListener("click", () => {
+      clearInterval(timerId);
+      timerId = null;
+    });
+
+    document.getElementById("toneBtn").addEventListener("click", () => {
+      if (osc) {
+        osc.stop();
+        osc.disconnect();
+        osc = null;
+        document.getElementById("toneBtn").textContent = "Toggle Soft 432 Hz Tone";
+        return;
+      }
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      const gain = audioCtx.createGain();
+      gain.gain.value = 0.03;
+      osc = audioCtx.createOscillator();
+      osc.type = "sine";
+      osc.frequency.value = 432;
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      document.getElementById("toneBtn").textContent = "Stop 432 Hz Tone";
+    });
+
+    // Export / Reset
+    function downloadFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      downloadFile("dva-wellness-2027-backup.json", JSON.stringify(state, null, 2), "application/json");
+    });
+
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      const headers = ["date", "energy", "sleep", "bareMinimum", "screenBoundary", "moneyPause", "note"];
+      const rows = state.entries.map((r) =>
+        headers.map((h) => `"${String(r[h] ?? "").replace(/"/g, '""')}"`).join(",")
+      );
+      downloadFile("dva-wellness-2027.csv", [headers.join(","), ...rows].join("\n"), "text/csv");
+    });
+
+    document.getElementById("resetSampleBtn").addEventListener("click", () => {
+      state = structuredClone(SAMPLE_DATA);
+      saveState();
+    });
+
+    document.getElementById("clearAllBtn").addEventListener("click", () => {
+      if (!confirm("Clear all locally saved check-ins in this browser?")) return;
+      state.entries = [];
+      saveState();
+    });
+
+    function render() {
+      const entries = [...state.entries].sort((a, b) => b.date.localeCompare(a.date));
+      const count = entries.length;
+      const avgEnergy = count ? (entries.reduce((s, x) => s + Number(x.energy || 0), 0) / count).toFixed(1) : "0.0";
+      const avgSleep = count ? (entries.reduce((s, x) => s + Number(x.sleep || 0), 0) / count).toFixed(1) : "0.0";
+      const bareYes = entries.filter((x) => x.bareMinimum === "Yes").length;
+      const barePct = count ? Math.round((bareYes / count) * 100) : 0;
+
+      document.getElementById("statCount").textContent = count;
+      document.getElementById("statEnergy").textContent = avgEnergy;
+      document.getElementById("statSleep").textContent = avgSleep;
+      document.getElementById("statBareMin").textContent = `${barePct}%`;
+
+      const latest = entries[0];
+      const banner = document.getElementById("driftBanner");
+      if (!latest) {
+        banner.className = "banner";
+        banner.textContent = "No check-ins yet. Head to Daily Check-In to log your first gentle note.";
+      } else if (Number(latest.energy) <= 2 || Number(latest.sleep) < 6 || latest.bareMinimum === "No") {
+        banner.className = "banner drift";
+        banner.innerHTML = `<strong>Gentle Drift Notice (${latest.date}):</strong> Bandwidth looked lighter than usual. Try the <strong>Reset &amp; Recovery</strong> tab and keep today's bar low.`;
+      } else {
+        banner.className = "banner";
+        banner.innerHTML = `<strong>Steady Grounding (${latest.date}):</strong> Your latest check-in shows sustainable pacing. Keep protecting your boundaries.`;
+      }
+
+      const list = document.getElementById("entriesList");
+      list.innerHTML = entries.length
+        ? entries.map((x) => `
+            <div class="entry">
+              <div class="entry-top">
+                <span>${x.date}</span>
+                <span>Energy ${x.energy}/5 · Sleep ${x.sleep}h</span>
+              </div>
+              <div class="muted">${x.note || "No note added."}</div>
+              <div>
+                <span class="pill">Bare Min: ${x.bareMinimum}</span>
+                <span class="pill">Screens: ${x.screenBoundary}</span>
+                <span class="pill">Money Pause: ${x.moneyPause}</span>
+              </div>
+            </div>
+          `).join("")
+        : `<p class="muted">No entries saved yet.</p>`;
+
+      document.getElementById("jsonBox").value = JSON.stringify(state, null, 2);
+    }
+
+    render();
+  </script>
+</body>
+</html>
