@@ -404,16 +404,17 @@
     };
 
     function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return { brand: "DVA Holistic Wellness Center", year: 2027, exportedAt: "", entries: [] };
-        const parsed = JSON.parse(raw);
-        if     if (!Array.isArray(parsed.entries)) return { brand: "DVA Holistic Wellness Center", year: 2027, exportedAt: "", entries: [] };
-        return parsed;
-      } catch {
-        re{ brand: "DVA Holistic Wellness C    return { brand: "DVA Holistic Wellness Center", year: 2027, exportedAt: "", entries: [] };
-      }
-    }
+  const empty = { brand: "DVA Holistic Wellness Center", year: 2027, exportedAt: "", entries: [] };
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return empty;
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed.entries)) return empty;
+    return parsed;
+  } catch {
+    return empty;
+  }
+}
 
     let state = loadState();
 
