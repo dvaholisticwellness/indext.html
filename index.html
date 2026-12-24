@@ -406,12 +406,12 @@
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return structuredClone(SAMPLE_DATA);
+        if (!raw) return { brand: "DVA Holistic Wellness Center", year: 2027, exportedAt: "", entries: [] };
         const parsed = JSON.parse(raw);
-        if (!Array.isArray(parsed.entries)) return structuredClone(SAMPLE_DATA);
+        if     if (!Array.isArray(parsed.entries)) return { brand: "DVA Holistic Wellness Center", year: 2027, exportedAt: "", entries: [] };
         return parsed;
       } catch {
-        return structuredClone(SAMPLE_DATA);
+        re{ brand: "DVA Holistic Wellness C    return { brand: "DVA Holistic Wellness Center", year: 2027, exportedAt: "", entries: [] };
       }
     }
 
